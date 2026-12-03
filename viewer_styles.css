@@ -1,0 +1,116 @@
+body:has(> #clean-viewer-container) { 
+    background-color: #f6f7fb !important; 
+    margin: 0 !important; 
+    overflow: auto !important; 
+}
+
+body:has(> #clean-viewer-container) > *:not(#clean-viewer-container) { 
+    display: none !important; 
+}
+
+#clean-viewer-container {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    padding: 30px 0; 
+    z-index: 9999;
+}
+
+.std-page {
+    position: relative !important; 
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    margin-bottom: 20px;
+    display: block !important; 
+    overflow: hidden !important; 
+    border: none !important;
+}
+
+.std-page::after {
+    content: "";
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 4px;
+    background-color: white !important; 
+    z-index: 9999; 
+    pointer-events: none;
+}
+
+.layer-bg { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+.layer-bg img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    object-position: top center; 
+    display: block; 
+}
+
+.layer-text { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: 10; 
+    overflow: visible !important; 
+}
+
+.layer-text .pc, 
+.layer-text .pc * { 
+    transform: none !important; 
+    overflow: visible !important; 
+    max-width: none !important; 
+    max-height: none !important; 
+}
+
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+
+    html:has(> body > #clean-viewer-container),
+    body:has(> #clean-viewer-container) {
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+        print-color-adjust: exact;
+    }
+
+    #clean-viewer-container {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #clean-viewer-container > .std-page {
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        break-inside: avoid;
+    }
+
+    #clean-viewer-container > .std-page + .std-page {
+        break-before: page;
+    }
+}
