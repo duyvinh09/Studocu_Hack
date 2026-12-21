@@ -20,6 +20,8 @@ Mở tài liệu trên Studocu, chờ trình xem xuất hiện rồi bấm biể
 2. **Cuộn chậm từ đầu đến cuối tài liệu.** Chờ từng trang tải đủ chữ và ảnh trước khi cuộn tiếp.
 3. **Tạo, kiểm tra và lưu PDF.** Mở lại tiện ích, bấm **Tạo tệp PDF** và kiểm tra số trang. Nếu đủ, bấm **OK** để xem trước. Kiểm tra nội dung, chọn **Lưu dưới dạng PDF** (Save as PDF) ở mục **Máy in đích** (Destination), rồi bấm **Lưu** và chọn thư mục trên máy.
 
+Tên tệp gợi ý có dạng `Tên bài - duyvinh09.pdf`, ví dụ `Ôn tập văn học phương Tây - duyvinh09.pdf`. Nếu không tìm thấy tiêu đề, tiện ích dùng `Tài liệu - duyvinh09.pdf`.
+
 > **Vì sao đủ số trang nhưng vẫn có trang trắng?** Tiện ích đếm cả những trang đã có trong trình xem nhưng chưa tải xong chữ hoặc ảnh.
 
 ### Khi bản xem trước chưa đúng

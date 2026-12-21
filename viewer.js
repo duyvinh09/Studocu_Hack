@@ -1,7 +1,26 @@
+function pdfTitle() {
+    const candidates = [
+        document.querySelector('main h1, h1')?.textContent,
+        document.querySelector('meta[property="og:title"]')?.content,
+        document.title
+    ];
+    for (const candidate of candidates) {
+        const title = (candidate || '')
+            .replace(/\s+/g, ' ').trim()
+            .replace(/\s*[-–—|]\s*studocu(?:\.(?:com|vn))?$/i, '')
+            .replace(/(?:\s*[-–—|]\s*duyvinh09|\.pdf)+$/i, '')
+            .replace(/[<>:"/\\|?*\x00-\x1f]/g, ' ')
+            .replace(/\s+/g, ' ').trim()
+            .slice(0, 180).replace(/[\uD800-\uDBFF]$/, '').replace(/[. ]+$/, '');
+        if (title && !/^studocu(?: hack)?$/i.test(title)) return title + ' - duyvinh09';
+    }
+    return 'Tài liệu - duyvinh09';
+}
+
 function runCleanViewer() {
     function printDocument() {
         const originalTitle = document.title;
-        document.title = 'Studocu Hack';
+        document.title = printTitle;
         try {
             window.print();
         } finally {
@@ -16,6 +35,7 @@ function runCleanViewer() {
     if (!pages.length) return 'empty';
     if (!confirm(`Tìm thấy ${pages.length} trang. Trang chưa tải xong có thể bị trống hoặc thiếu ảnh.\n\nBạn muốn tạo PDF ngay?`)) return 'cancelled';
 
+    const printTitle = pdfTitle();
     const SCALE_FACTOR = 4;
     const HEIGHT_SCALE_DIVISOR = 4;
 
