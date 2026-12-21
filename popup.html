@@ -12,16 +12,22 @@
       <img class="brand-mark" src="icons/icon-32.png" width="30" height="30" alt="">
       <span>Studocu Hack</span>
     </div>
-    <h1>Công cụ tài liệu</h1>
-    <p>Mở tài liệu trên Studocu để bắt đầu.</p>
   </header>
 
   <main>
+    <section class="guide" aria-labelledby="guide-title">
+      <h1 id="guide-title">Lưu PDF trong 3 bước</h1>
+      <ol>
+        <li><div><strong>Nếu ảnh mờ</strong>, bấm <strong>Xóa làm mờ</strong> và chờ tài liệu tải lại.</div></li>
+        <li><div><strong>Cuộn từ đầu đến cuối tài liệu</strong> và chờ từng trang tải đủ chữ và ảnh.</div></li>
+        <li><div>Bấm <strong>Tạo tệp PDF</strong>, kiểm tra số trang và nội dung rồi chọn <strong>Lưu dưới dạng PDF</strong>.</div></li>
+      </ol>
+    </section>
     <button id="checkBtn" class="action action-primary" type="button">
       <span class="action-icon" aria-hidden="true">PDF</span>
       <span class="action-copy">
         <strong>Tạo tệp PDF</strong>
-        <span>Cuộn tải các trang trước khi in</span>
+        <span>In tất cả các trang có trong trình xem</span>
       </span>
       <span class="arrow" aria-hidden="true">→</span>
     </button>
@@ -29,11 +35,20 @@
     <button id="clearBtn" class="action action-secondary" type="button">
       <span class="action-icon" aria-hidden="true">↻</span>
       <span class="action-copy">
-        <strong>Đặt lại phiên Studocu</strong>
-        <span>Xóa cookie và tải lại tab hiện tại</span>
+        <strong>Xóa làm mờ</strong>
+        <span>Tải lại tài liệu. Có thể cần đăng nhập lại.</span>
       </span>
       <span class="arrow" aria-hidden="true">→</span>
     </button>
+    <aside class="tip">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v5M12 7.5v.25"/>
+      </svg>
+      <div><strong>Trang trắng hoặc thiếu ảnh?</strong>
+        <p>Đóng bản xem trước, cuộn đến trang bị thiếu và chờ nội dung hiện đủ rồi tạo lại PDF.</p>
+      </div>
+    </aside>
   </main>
 
   <footer>

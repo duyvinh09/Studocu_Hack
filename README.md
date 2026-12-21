@@ -1,6 +1,6 @@
 # Studocu Hack
 
-Studocu Hack là tiện ích Chrome giúp lưu các trang tài liệu Studocu đã tải thành PDF và đặt lại phiên Studocu khi cần. Tiện ích hỗ trợ `studocu.com` và `studocu.vn`.
+Studocu Hack giúp bạn lưu các trang trong trình xem Studocu thành tệp PDF trên Chrome. Tiện ích hỗ trợ `studocu.com` và `studocu.vn`.
 
 ## Cài đặt trên Chrome
 
@@ -10,22 +10,31 @@ Studocu Hack là tiện ích Chrome giúp lưu các trang tài liệu Studocu đ
 4. Bấm **Tải tiện ích đã giải nén** (Load unpacked), rồi chọn thư mục chứa tệp `manifest.json`.
 5. Mở menu **Tiện ích** trên thanh công cụ và ghim **Studocu Hack** để dễ truy cập.
 
-## Cách sử dụng
+## Hướng dẫn sử dụng
 
-### Lưu tài liệu thành PDF
+Mở tài liệu trên Studocu, chờ trình xem xuất hiện rồi bấm biểu tượng **Studocu Hack** trên thanh công cụ Chrome.
 
-1. Mở tài liệu Studocu và cuộn xuống để tải các trang bạn muốn lưu. Nếu muốn lưu cả tài liệu, hãy cuộn đến cuối và chờ các trang hiển thị.
-2. Mở **Studocu Hack**, chọn **Tạo tệp PDF** và xác nhận số trang đã tải.
-3. Trong hộp thoại in của Chrome, chọn **Lưu dưới dạng PDF** (Save as PDF) ở mục **Máy in đích** (Destination).
-4. Xem trước, bấm **Lưu** và chọn thư mục lưu. Tên gợi ý là `Studocu Hack.pdf`.
+### Lưu PDF trong 3 bước
 
-Nếu bản xem trước thiếu trang, hãy đóng hộp thoại in và tải lại tab Studocu. Cuộn qua các trang cần lưu rồi tạo PDF lại.
+1. **Nếu ảnh mờ**, bấm **Xóa làm mờ** và chờ tài liệu tải lại. Nếu ảnh đã rõ, chuyển sang bước 2.
+2. **Cuộn chậm từ đầu đến cuối tài liệu.** Chờ từng trang tải đủ chữ và ảnh trước khi cuộn tiếp.
+3. **Tạo, kiểm tra và lưu PDF.** Mở lại tiện ích, bấm **Tạo tệp PDF** và kiểm tra số trang. Nếu đủ, bấm **OK** để xem trước. Kiểm tra nội dung, chọn **Lưu dưới dạng PDF** (Save as PDF) ở mục **Máy in đích** (Destination), rồi bấm **Lưu** và chọn thư mục trên máy.
 
-### Đặt lại phiên Studocu
+> **Vì sao đủ số trang nhưng vẫn có trang trắng?** Tiện ích đếm cả những trang đã có trong trình xem nhưng chưa tải xong chữ hoặc ảnh.
 
-1. Mở tab Studocu cần tải lại.
-2. Mở **Studocu Hack** và bấm **Đặt lại phiên Studocu**.
-3. Tiện ích xóa cookie Studocu rồi tải lại tab hiện tại. Bạn có thể cần đăng nhập lại.
+### Khi bản xem trước chưa đúng
+
+| Tình huống | Cách xử lý |
+| --- | --- |
+| Trang trắng hoặc thiếu ảnh | Đóng bản xem trước, cuộn đến trang bị thiếu, chờ nội dung hiện đủ rồi bấm **Tạo tệp PDF** lần nữa. |
+| Chỉ có một trang trong tệp | Kiểm tra số trang tiện ích tìm thấy. Nếu số trang đã đủ, chọn **Tất cả** ở mục **Trang** trong hộp thoại in. |
+| Ảnh bị mờ trên Studocu | Bấm **Xóa làm mờ** trước khi tạo PDF, chờ trang tải lại rồi kiểm tra ảnh. Nếu Studocu yêu cầu đăng nhập hoặc xác minh, hãy hoàn tất trên trang. |
+
+**Lưu ý về nút Xóa làm mờ.** Nút này xóa cookie Studocu, bỏ tham số `sid` nếu có và tải lại tài liệu. Bạn có thể bị đăng xuất ở các tab Studocu khác. Việc tải lại không đảm bảo ảnh sẽ rõ hơn. Nút **Tạo tệp PDF** hoạt động độc lập và giữ nguyên cookie.
+
+## Cập nhật tiện ích
+
+Sau khi cập nhật mã nguồn, mở `chrome://extensions`, tìm **Studocu Hack** và bấm **Tải lại** (Reload). Mở lại tiện ích để xem giao diện mới.
 
 ## Tác giả
 

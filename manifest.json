@@ -1,17 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Studocu Hack",
-  "description": "Lưu các trang Studocu đã tải thành PDF, xóa cookie Studocu và tải lại tab hiện tại.",
-  "version": "1.0",
-  "permissions": [
-    "cookies",
-    "scripting",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "*://*.studocu.com/*",
-    "*://*.studocu.vn/*"
-  ],
+  "description": "Lưu tất cả các trang trong trình xem Studocu thành PDF, kiểm tra số trang trước khi in và thử tải lại khi ảnh mờ.",
+  "version": "1.2",
+  "permissions": ["cookies", "scripting", "activeTab"],
+  "host_permissions": ["*://*.studocu.com/*", "*://*.studocu.vn/*"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Studocu Hack",
@@ -24,25 +17,15 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "*://*.studocu.com/*",
-        "*://*.studocu.vn/*"
-      ],
-      "css": [
-        "custom_style.css"
-      ],
+      "matches": ["*://*.studocu.com/*", "*://*.studocu.vn/*"],
+      "css": ["custom_style.css"],
       "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": [
-        "viewer_styles.css"
-      ],
-      "matches": [
-        "*://*.studocu.com/*",
-        "*://*.studocu.vn/*"
-      ]
+      "resources": ["viewer_styles.css"],
+      "matches": ["*://*.studocu.com/*", "*://*.studocu.vn/*"]
     }
   ],
   "icons": {

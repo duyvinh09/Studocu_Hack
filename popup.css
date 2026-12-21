@@ -16,7 +16,7 @@ body {
 }
 
 .masthead {
-  padding: 20px 22px 24px;
+  padding: 14px 18px;
   color: #f5fbf8;
   background: radial-gradient(ellipse at top right, #245e51, #102f2b 76%);
 }
@@ -35,17 +35,77 @@ body {
   flex: none;
 }
 
-h1 {
-  margin: 18px 0 4px;
-  font-size: 27px;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+.guide {
+  background: white;
+  border: 1px solid #d4e0d9;
+  border-radius: 14px;
+  padding: 15px 16px;
 }
 
-.masthead p {
+.guide h1 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  letter-spacing: -.02em;
+}
+
+.guide ol {
   margin: 0;
-  color: #c6dad4;
-  line-height: 1.5;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.guide li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 11px;
+  color: #38534c;
+  line-height: 1.45;
+  counter-increment: step;
+}
+
+.guide li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 50%;
+  background: #d7f4dc;
+  color: #17513c;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.guide li:not(:last-child) {
+  padding-bottom: 10px;
+}
+
+.guide li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 27px auto 3px 11px;
+  border-left: 2px solid #dcece2;
+}
+
+.guide strong {
+  color: #124933;
+}
+
+.tip {
+  display: grid;
+  grid-template-columns: 19px 1fr;
+  gap: 9px;
+  padding: 11px 13px;
+  background: #fff6da;
+  color: #63460e;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tip p {
+  margin: 3px 0 0;
 }
 
 main {
