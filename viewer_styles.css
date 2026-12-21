@@ -30,18 +30,6 @@ body:has(> #clean-viewer-container) > *:not(#clean-viewer-container) {
     border: none !important;
 }
 
-.std-page::after {
-    content: "";
-    position: absolute; 
-    bottom: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 4px;
-    background-color: white !important; 
-    z-index: 9999; 
-    pointer-events: none;
-}
-
 .layer-bg { 
     position: absolute; 
     top: 0; 
@@ -79,13 +67,14 @@ body:has(> #clean-viewer-container) > *:not(#clean-viewer-container) {
 }
 
 @media print {
-    @page {
+    @page studocu-a4 {
         margin: 0;
-        size: auto;
+        size: A4 portrait;
     }
 
     html:has(> body > #clean-viewer-container),
     body:has(> #clean-viewer-container) {
+        page: studocu-a4;
         height: auto !important;
         min-height: 0 !important;
         margin: 0 !important;
@@ -103,14 +92,26 @@ body:has(> #clean-viewer-container) > *:not(#clean-viewer-container) {
         margin: 0 !important;
     }
 
-    #clean-viewer-container > .std-page {
-        margin: 0 auto !important;
-        box-shadow: none !important;
-        border: none !important;
+    #clean-viewer-container > .std-sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
         break-inside: avoid;
     }
 
-    #clean-viewer-container > .std-page + .std-page {
+    #clean-viewer-container > .std-sheet > .std-page {
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        transform-origin: top left;
+        transform: var(--print-transform);
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    #clean-viewer-container > .std-sheet + .std-sheet {
         break-before: page;
     }
 }

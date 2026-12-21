@@ -167,7 +167,9 @@ function runCleanViewer() {
     const viewerContainer = document.createElement('div');
     viewerContainer.id = 'clean-viewer-container';
 
-    let successCount = 0;
+    // CSS uses 96 px per inch. Fit both layers together without changing aspect ratio.
+    const a4Width = 210 * 96 / 25.4;
+    const a4Height = 297 * 96 / 25.4;
     
     pages.forEach((page, index) => {
         const pc = page.querySelector('.pc');
@@ -223,8 +225,14 @@ function runCleanViewer() {
             newPage.appendChild(textLayer);
         }
 
-        viewerContainer.appendChild(newPage);
-        successCount++;
+        const sheet = document.createElement('div');
+        sheet.className = 'std-sheet';
+        const scale = Math.min(a4Width / width, a4Height / height);
+        const x = (a4Width - width * scale) / 2;
+        const y = (a4Height - height * scale) / 2;
+        newPage.style.setProperty('--print-transform', `translate(${x}px, ${y}px) scale(${scale})`);
+        sheet.appendChild(newPage);
+        viewerContainer.appendChild(sheet);
     });
 
     document.body.appendChild(viewerContainer);
